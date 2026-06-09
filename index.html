@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>World Cup 2026 Calendar</title>
+<meta name="description" content="Add every FIFA World Cup 2026 match to your calendar in one tap." />
+<meta property="og:title" content="FIFA World Cup 2026 — Full Calendar" />
+<meta property="og:description" content="All 104 matches. Add to your calendar in one tap." />
+<meta property="og:type" content="website" />
+<style>
+  :root {
+    --green: #0b8f5a;
+    --green-dark: #066b43;
+    --ink: #0e1726;
+    --muted: #5b6b82;
+    --card: #ffffff;
+    --bg1: #0b8f5a;
+    --bg2: #064e8f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(135deg, var(--bg2) 0%, var(--bg1) 100%);
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    background: var(--card);
+    width: 100%;
+    max-width: 440px;
+    border-radius: 24px;
+    padding: 36px 28px 30px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    text-align: center;
+  }
+  .trophy { font-size: 56px; line-height: 1; }
+  h1 {
+    font-size: 26px;
+    margin: 14px 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 26px;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: transform 0.06s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn-primary {
+    background: var(--green);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(11,143,90,0.35);
+  }
+  .btn-primary:hover { background: var(--green-dark); }
+  .btn-secondary {
+    background: #eef2f7;
+    color: var(--ink);
+  }
+  .btn-secondary:hover { background: #e2e8f1; }
+  .hint {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 18px;
+    line-height: 1.5;
+  }
+  .meta {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #eef0f3;
+    display: flex;
+    justify-content: space-around;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .meta b { display: block; color: var(--ink); font-size: 18px; }
+  .toast {
+    position: fixed;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    max-width: 90vw;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="trophy">🏆</div>
+    <h1>FIFA World Cup 2026</h1>
+    <p class="sub">Every match, in your calendar. One tap.</p>
+
+    <a id="google" class="btn btn-primary" href="#">📅 Add to Google Calendar</a>
+    <a id="webcal" class="btn btn-secondary" href="#">🍎 Subscribe (Apple / Outlook)</a>
+    <a id="download" class="btn btn-secondary" href="world_cup_2026.ics" download>⬇️ Download .ics file</a>
+
+    <p class="hint">
+      Times show in your own timezone automatically. Stadium &amp; city are in each event's location.
+    </p>
+
+    <div class="meta">
+      <div><b>104</b>matches</div>
+      <div><b>48</b>teams</div>
+      <div><b>Jun 11</b>kickoff</div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      var icsPath = "world_cup_2026.ics";
+      var host = window.location.host;
+      var httpsUrl = window.location.origin + "/" + icsPath;
+      var webcalUrl = "webcal://" + host + "/" + icsPath;
+
+      // Google Calendar "add by URL" flow
+      document.getElementById("google").href =
+        "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(webcalUrl);
+
+      // Apple / Outlook / generic subscribe
+      document.getElementById("webcal").href = webcalUrl;
+
+      function toast(msg) {
+        var t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(function () { t.classList.remove("show"); }, 3200);
+      }
+
+      document.getElementById("google").addEventListener("click", function () {
+        toast("Opening Google Calendar… tap “Add” to confirm.");
+      });
+    })();
+  </script>
+</body>
+</html>
